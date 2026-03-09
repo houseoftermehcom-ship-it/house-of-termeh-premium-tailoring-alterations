@@ -48,23 +48,33 @@ export function AppLayout({ children }: AppLayoutProps) {
       </main>
       <footer className="bg-termeh-black text-white pt-16 pb-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 border-b border-white/10 pb-12">
-            <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-white/10 pb-12">
+            <div className="md:col-span-1 space-y-4">
               <h3 className="font-serif text-2xl text-termeh-gold">House of Termeh</h3>
               <p className="text-sm text-gray-400 leading-relaxed max-w-xs">
                 Premium tailoring and professional alterations serving Germantown, MD and the greater DMV area. We bring decades of expertise to every stitch.
               </p>
               <div className="flex gap-4">
-                <a href="#" className="hover:text-termeh-gold"><Instagram className="w-5 h-5" /></a>
-                <a href="#" className="hover:text-termeh-gold"><Facebook className="w-5 h-5" /></a>
+                <a href="#" className="hover:text-termeh-gold transition-colors"><Instagram className="w-5 h-5" /></a>
+                <a href="#" className="hover:text-termeh-gold transition-colors"><Facebook className="w-5 h-5" /></a>
               </div>
             </div>
             <div className="space-y-4">
-              <h4 className="text-sm font-bold uppercase tracking-widest text-termeh-gold">Contact Us</h4>
+              <h4 className="text-sm font-bold uppercase tracking-widest text-termeh-gold">Explore</h4>
+              <ul className="space-y-2 text-sm text-gray-400">
+                <li><Link to="/services" className="hover:text-termeh-gold transition-colors">All Services</Link></li>
+                <li><Link to="/price-list" className="hover:text-termeh-gold transition-colors">Pricing</Link></li>
+                <li><Link to="/service-areas" className="hover:text-termeh-gold transition-colors">Service Areas</Link></li>
+                <li><Link to="/faq" className="hover:text-termeh-gold transition-colors">FAQs</Link></li>
+                <li><Link to="/contact" className="hover:text-termeh-gold transition-colors">Book Fitting</Link></li>
+              </ul>
+            </div>
+            <div className="space-y-4">
+              <h4 className="text-sm font-bold uppercase tracking-widest text-termeh-gold">Contact</h4>
               <ul className="space-y-3 text-sm text-gray-400">
-                <li className="flex items-center gap-3">
-                  <MapPin className="w-4 h-4 text-termeh-gold" />
-                  13011 Rosebay Dr, Germantown, MD 20874
+                <li className="flex items-start gap-3">
+                  <MapPin className="w-4 h-4 text-termeh-gold flex-shrink-0 mt-1" />
+                  <span>13011 Rosebay Dr,<br />Germantown, MD 20874</span>
                 </li>
                 <li className="flex items-center gap-3">
                   <Phone className="w-4 h-4 text-termeh-gold" />
@@ -77,20 +87,23 @@ export function AppLayout({ children }: AppLayoutProps) {
               </ul>
             </div>
             <div className="space-y-4">
-              <h4 className="text-sm font-bold uppercase tracking-widest text-termeh-gold">Our Services</h4>
-              <ul className="grid grid-cols-2 gap-2 text-sm text-gray-400">
-                <li><Link to="/services/wedding" className="hover:text-termeh-gold transition-colors">Wedding Dress</Link></li>
-                <li><Link to="/services/suits" className="hover:text-termeh-gold transition-colors">Suit Alterations</Link></li>
-                <li><Link to="/services/prom" className="hover:text-termeh-gold transition-colors">Prom Dresses</Link></li>
-                <li><Link to="/services/hems" className="hover:text-termeh-gold transition-colors">Hems & Repairs</Link></li>
-                <li><Link to="/services/leather" className="hover:text-termeh-gold transition-colors">Leather Goods</Link></li>
-                <li><Link to="/services/rush" className="hover:text-termeh-gold transition-colors text-termeh-gold/80 italic">Rush Services</Link></li>
+              <h4 className="text-sm font-bold uppercase tracking-widest text-termeh-gold">Specialized Services</h4>
+              <ul className="grid grid-cols-1 gap-2 text-sm text-gray-400">
+                <li><Link to="/services/wedding-dress-alterations" className="hover:text-termeh-gold transition-colors">Wedding Dress</Link></li>
+                <li><Link to="/services/suit-tailoring" className="hover:text-termeh-gold transition-colors">Suit Fitting</Link></li>
+                <li><Link to="/services/prom-evening-wear" className="hover:text-termeh-gold transition-colors">Evening Gowns</Link></li>
+                <li><Link to="/services/leather-jacket-repairs" className="hover:text-termeh-gold transition-colors">Leather Goods</Link></li>
+                <li><Link to="/services/jean-hemming" className="hover:text-termeh-gold transition-colors">Original Denim Hem</Link></li>
               </ul>
             </div>
           </div>
-          <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
-            <p>© {new Date().getFullYear()} House of Termeh. All Rights Reserved.</p>
-            <p className="italic">Providing expert tailoring services to Germantown, Gaithersburg, Rockville, and the DMV region.</p>
+          <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] md:text-xs text-gray-500 uppercase tracking-widest">
+            <p>© {new Date().getFullYear()} House of Termeh. Bespoke Quality Tailoring.</p>
+            <div className="flex gap-4">
+              <Link to="/faq" className="hover:text-white">Help Center</Link>
+              <Link to="/service-areas" className="hover:text-white">Our Locations</Link>
+              <span className="text-termeh-gold/50 italic">Germantown • Rockville • Bethesda • Gaithersburg • Frederick</span>
+            </div>
           </div>
         </div>
       </footer>

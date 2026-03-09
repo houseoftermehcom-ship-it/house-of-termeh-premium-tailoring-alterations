@@ -14,8 +14,11 @@ import { RouteErrorBoundary } from '@/components/RouteErrorBoundary';
 import '@/index.css'
 import { HomePage } from '@/pages/HomePage';
 import { ServicesHubPage } from '@/pages/ServicesHubPage';
+import { ServiceDetailsPage } from '@/pages/ServiceDetailsPage';
 import { PriceListPage } from '@/pages/PriceListPage';
 import { ContactPage } from '@/pages/ContactPage';
+import { ServiceAreasPage } from '@/pages/ServiceAreasPage';
+import { FAQPage } from '@/pages/FAQPage';
 import { AppLayout } from '@/components/layout/AppLayout';
 const queryClient = new QueryClient();
 const router = createBrowserRouter([
@@ -30,6 +33,11 @@ const router = createBrowserRouter([
     errorElement: <RouteErrorBoundary />,
   },
   {
+    path: "/services/:slug",
+    element: <AppLayout><ServiceDetailsPage /></AppLayout>,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
     path: "/price-list",
     element: <AppLayout><PriceListPage /></AppLayout>,
     errorElement: <RouteErrorBoundary />,
@@ -37,6 +45,16 @@ const router = createBrowserRouter([
   {
     path: "/contact",
     element: <AppLayout><ContactPage /></AppLayout>,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/service-areas",
+    element: <AppLayout><ServiceAreasPage /></AppLayout>,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/faq",
+    element: <AppLayout><FAQPage /></AppLayout>,
     errorElement: <RouteErrorBoundary />,
   }
 ]);

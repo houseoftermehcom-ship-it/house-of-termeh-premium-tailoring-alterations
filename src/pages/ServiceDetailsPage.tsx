@@ -20,18 +20,9 @@ export function ServiceDetailsPage() {
         canonicalUrl={`https://houseoftermeh.com/services/${service.slug}`}
       />
       {/* Hero Section */}
-      <section className="relative py-24 min-h-[60vh] lg:min-h-[80vh] bg-termeh-black text-white overflow-hidden">
+      <section className="relative py-24 bg-termeh-black text-white overflow-hidden">
         <div className="absolute inset-0 opacity-30">
-          <img 
-            src={service.image} 
-            alt={service.h1} 
-            className="w-full h-full object-cover"
-            loading="eager"
-            fetchPriority="high"
-            width="1200"
-            height="800"
-            onError={(e) => console.error('Hero image failed to load:', e.currentTarget.src)}
-          />
+          <img src={service.image} alt={service.h1} className="w-full h-full object-cover" />
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="flex items-center gap-2 text-termeh-gold text-xs font-bold uppercase tracking-[0.2em] mb-4">
@@ -82,11 +73,6 @@ export function ServiceDetailsPage() {
                       <span className="text-sm text-muted-foreground">{factor}</span>
                     </div>
                   ))}
-                </div>
-                <div className="mt-8">
-                  <Link to="/price-list" className="text-termeh-gold font-bold text-xs uppercase tracking-widest hover:underline flex items-center gap-2">
-                    View Base Price Ranges <ChevronRight className="w-3 h-3" />
-                  </Link>
                 </div>
               </div>
             </div>
