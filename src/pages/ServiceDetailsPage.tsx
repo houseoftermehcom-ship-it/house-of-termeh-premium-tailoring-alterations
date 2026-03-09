@@ -74,6 +74,11 @@ export function ServiceDetailsPage() {
                     </div>
                   ))}
                 </div>
+                <div className="mt-8">
+                  <Link to="/price-list" className="text-termeh-gold font-bold text-xs uppercase tracking-widest hover:underline flex items-center gap-2">
+                    View Base Price Ranges <ChevronRight className="w-3 h-3" />
+                  </Link>
+                </div>
               </div>
             </div>
             <div className="lg:col-span-5">

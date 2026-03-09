@@ -91,7 +91,7 @@ export function AppLayout({ children }: AppLayoutProps) {
               <ul className="grid grid-cols-1 gap-2 text-sm text-gray-400">
                 <li><Link to="/services/wedding-dress-alterations" className="hover:text-termeh-gold transition-colors">Bridal Restoration</Link></li>
                 <li><Link to="/services/suit-tailoring" className="hover:text-termeh-gold transition-colors">Bespoke Suit Fittings</Link></li>
-                <li><Link to="/services/vintage-restoration" className="hover:text-termeh-gold transition-colors">Vintage Restoration</Link></li>
+                <li><Link to="/services/skirt-alterations" className="hover:text-termeh-gold transition-colors">Skirt & Dress Hemming</Link></li>
                 <li><Link to="/services/uniform-alterations" className="hover:text-termeh-gold transition-colors">Uniform Specialist</Link></li>
                 <li><Link to="/services/leather-jacket-repairs" className="hover:text-termeh-gold transition-colors">Leather & Outerwear</Link></li>
               </ul>

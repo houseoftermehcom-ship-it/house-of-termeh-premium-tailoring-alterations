@@ -1,6 +1,21 @@
 import React from 'react';
 import { SEO } from '@/components/SEO';
-import { Scissors, Zap, Heart, User, Sparkles, Shirt, Home, RotateCcw, ShieldCheck, Ruler, Package, Hammer } from 'lucide-react';
+import { 
+  Scissors, 
+  Zap, 
+  Heart, 
+  User, 
+  Sparkles, 
+  Shirt, 
+  Home, 
+  RotateCcw, 
+  ShieldCheck, 
+  Ruler, 
+  Package, 
+  Hammer, 
+  RefreshCw, 
+  Layers 
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 const SERVICES = [
   { icon: Heart, title: "Bridal & Wedding", slug: "wedding-dress-alterations", desc: "Expert fittings and bustles for your special day." },
@@ -8,8 +23,10 @@ const SERVICES = [
   { icon: Zap, title: "Rush Services", slug: "emergency-rush-services", desc: "Same-day and next-day emergency alterations." },
   { icon: Sparkles, title: "Evening Gowns", slug: "prom-evening-wear", desc: "Precision adjustments for prom and gala attire." },
   { icon: RotateCcw, title: "Vintage Restoration", slug: "vintage-restoration", desc: "Modernize and restore heritage garments." },
+  { icon: RefreshCw, title: "Coat Relining", slug: "coat-relining", desc: "Extend the life of outerwear with premium new linings." },
   { icon: Shirt, title: "Blouses & Shirts", slug: "shirt-blouse-fittings", desc: "Custom tapering and sleeve adjustments." },
-  { icon: Scissors, title: "Denim & Jeans", slug: "jean-hemming", desc: "Original hems and precision tapering." },
+  { icon: Scissors, title: "Skirt Alterations", slug: "skirt-alterations", desc: "Expert hemming and waist adjustments for all styles." },
+  { icon: Layers, title: "Denim & Jeans", slug: "jean-hemming", desc: "Original hems and precision tapering." },
   { icon: Hammer, title: "Leather & Suede", slug: "leather-jacket-repairs", desc: "Specialized repairs for heavy outerwear." },
   { icon: Package, title: "Zipper & Repairs", slug: "zipper-replacement", desc: "Reliable replacement for all garment types." },
   { icon: ShieldCheck, title: "Uniform Fittings", slug: "uniform-alterations", desc: "Military and professional regulation tailoring." },
