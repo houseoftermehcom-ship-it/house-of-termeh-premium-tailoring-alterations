@@ -1,31 +1,99 @@
-/*
-Wraps children in a sidebar layout. Don't use this if you don't need a sidebar
-*/
 import React from "react";
-import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/app-sidebar";
-
-type AppLayoutProps = {
+import { Link, useLocation } from "react-router-dom";
+import { cn } from "@/lib/utils";
+import { Phone, Mail, MapPin, Instagram, Facebook } from "lucide-react";
+interface AppLayoutProps {
   children: React.ReactNode;
-  container?: boolean;
-  className?: string;
-  contentClassName?: string;
-};
-
-export function AppLayout({ children, container = false, className, contentClassName }: AppLayoutProps): JSX.Element {
+}
+const NAV_LINKS = [
+  { name: "Home", href: "/" },
+  { name: "Services", href: "/services" },
+  { name: "Price List", href: "/price-list" },
+  { name: "Contact", href: "/contact" },
+];
+export function AppLayout({ children }: AppLayoutProps) {
+  const { pathname } = useLocation();
   return (
-    <SidebarProvider defaultOpen={false}>
-      <AppSidebar />
-      <SidebarInset className={className}>
-        <div className="absolute left-2 top-2 z-20">
-          <SidebarTrigger />
+    <div className="flex min-h-screen flex-col">
+      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+          <Link to="/" className="flex flex-col items-center">
+            <span className="text-2xl font-serif font-bold tracking-tight text-termeh-black leading-none">HOUSE OF TERMEH</span>
+            <span className="text-[10px] tracking-[0.3em] text-termeh-gold font-medium uppercase mt-1">Bespoke Tailoring</span>
+          </Link>
+          <div className="hidden md:flex space-x-8">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                to={link.href}
+                className={cn(
+                  "text-sm font-medium transition-colors hover:text-termeh-gold",
+                  pathname === link.href ? "text-termeh-gold" : "text-muted-foreground"
+                )}
+              >
+                {link.name}
+              </Link>
+            ))}
+          </div>
+          <Link
+            to="/contact"
+            className="hidden md:inline-flex items-center justify-center px-5 py-2 border border-termeh-gold text-sm font-medium text-termeh-gold hover:bg-termeh-gold hover:text-white transition-all"
+          >
+            Book Appointment
+          </Link>
+        </nav>
+      </header>
+      <main className="flex-1">
+        {children}
+      </main>
+      <footer className="bg-termeh-black text-white pt-16 pb-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 border-b border-white/10 pb-12">
+            <div className="space-y-4">
+              <h3 className="font-serif text-2xl text-termeh-gold">House of Termeh</h3>
+              <p className="text-sm text-gray-400 leading-relaxed max-w-xs">
+                Premium tailoring and professional alterations serving Germantown, MD and the greater DMV area. We bring decades of expertise to every stitch.
+              </p>
+              <div className="flex gap-4">
+                <a href="#" className="hover:text-termeh-gold"><Instagram className="w-5 h-5" /></a>
+                <a href="#" className="hover:text-termeh-gold"><Facebook className="w-5 h-5" /></a>
+              </div>
+            </div>
+            <div className="space-y-4">
+              <h4 className="text-sm font-bold uppercase tracking-widest text-termeh-gold">Contact Us</h4>
+              <ul className="space-y-3 text-sm text-gray-400">
+                <li className="flex items-center gap-3">
+                  <MapPin className="w-4 h-4 text-termeh-gold" />
+                  13011 Rosebay Dr, Germantown, MD 20874
+                </li>
+                <li className="flex items-center gap-3">
+                  <Phone className="w-4 h-4 text-termeh-gold" />
+                  (240) 555-0123
+                </li>
+                <li className="flex items-center gap-3">
+                  <Mail className="w-4 h-4 text-termeh-gold" />
+                  info@houseoftermeh.com
+                </li>
+              </ul>
+            </div>
+            <div className="space-y-4">
+              <h4 className="text-sm font-bold uppercase tracking-widest text-termeh-gold">Our Services</h4>
+              <ul className="grid grid-cols-2 gap-2 text-sm text-gray-400">
+                <li><Link to="/services/wedding" className="hover:text-termeh-gold transition-colors">Wedding Dress</Link></li>
+                <li><Link to="/services/suits" className="hover:text-termeh-gold transition-colors">Suit Alterations</Link></li>
+                <li><Link to="/services/prom" className="hover:text-termeh-gold transition-colors">Prom Dresses</Link></li>
+                <li><Link to="/services/hems" className="hover:text-termeh-gold transition-colors">Hems & Repairs</Link></li>
+                <li><Link to="/services/leather" className="hover:text-termeh-gold transition-colors">Leather Goods</Link></li>
+                <li><Link to="/services/rush" className="hover:text-termeh-gold transition-colors text-termeh-gold/80 italic">Rush Services</Link></li>
+              </ul>
+            </div>
+          </div>
+          <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+            <p>© {new Date().getFullYear()} House of Termeh. All Rights Reserved.</p>
+            <p className="italic">Providing expert tailoring services to Germantown, Gaithersburg, Rockville, and the DMV region.</p>
+          </div>
         </div>
-        {container ? (
-          <div className={"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 lg:py-12" + (contentClassName ? ` ${contentClassName}` : "")}>{children}</div>
-        ) : (
-          children
-        )}
-      </SidebarInset>
-    </SidebarProvider>
+      </footer>
+    </div>
   );
 }

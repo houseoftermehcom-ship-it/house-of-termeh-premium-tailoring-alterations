@@ -8,28 +8,46 @@ import {
   RouterProvider,
 } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { HelmetProvider } from 'react-helmet-async';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { RouteErrorBoundary } from '@/components/RouteErrorBoundary';
 import '@/index.css'
-import { HomePage } from '@/pages/HomePage'
-
+import { HomePage } from '@/pages/HomePage';
+import { ServicesHubPage } from '@/pages/ServicesHubPage';
+import { PriceListPage } from '@/pages/PriceListPage';
+import { ContactPage } from '@/pages/ContactPage';
+import { AppLayout } from '@/components/layout/AppLayout';
 const queryClient = new QueryClient();
-
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <HomePage />,
+    element: <AppLayout><HomePage /></AppLayout>,
     errorElement: <RouteErrorBoundary />,
   },
+  {
+    path: "/services",
+    element: <AppLayout><ServicesHubPage /></AppLayout>,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/price-list",
+    element: <AppLayout><PriceListPage /></AppLayout>,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/contact",
+    element: <AppLayout><ContactPage /></AppLayout>,
+    errorElement: <RouteErrorBoundary />,
+  }
 ]);
-
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <ErrorBoundary>
-        <RouterProvider router={router} />
-      </ErrorBoundary>
-    </QueryClientProvider>
+    <HelmetProvider>
+      <QueryClientProvider client={queryClient}>
+        <ErrorBoundary>
+          <RouterProvider router={router} />
+        </ErrorBoundary>
+      </QueryClientProvider>
+    </HelmetProvider>
   </StrictMode>,
 )
-   
