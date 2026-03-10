@@ -1,6 +1,6 @@
 # Cloudflare Workers Chat Demo
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/houseoftermehcom-ship-it/house-of-termeh-premium-tailoring-alterations)
 
 A production-ready full-stack chat application built on Cloudflare Workers. Features a reactive frontend with React, shadcn/ui, and TanStack Query, powered by a type-safe Hono backend using Durable Objects for persistent user, chat, and message storage.
 
@@ -75,7 +75,7 @@ wrangler deploy
 
 Configure your `wrangler.jsonc` with account ID and custom domain if needed.
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/houseoftermehcom-ship-it/house-of-termeh-premium-tailoring-alterations)
 
 ## Project Structure
 
